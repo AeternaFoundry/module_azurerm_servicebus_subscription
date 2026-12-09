@@ -20,6 +20,11 @@ Optional:
     - client_scoped_subscription (block):
         - client_id (optional)
         - is_client_scoped_subscription_shareable (optional)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -40,6 +45,12 @@ EOT
     client_scoped_subscription = optional(object({
       client_id                               = optional(string)
       is_client_scoped_subscription_shareable = optional(bool)
+    }))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
     }))
   }))
 }

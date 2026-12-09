@@ -23,5 +23,15 @@ resource "azurerm_servicebus_subscription" "servicebus_subscriptions" {
       is_client_scoped_subscription_shareable = client_scoped_subscription.value.is_client_scoped_subscription_shareable
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 
